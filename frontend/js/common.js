@@ -34,8 +34,7 @@ function renderUserPanel() {
       const res = await fetch(`${API_BASE}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // [INTENTIONAL BUG] 欄位名稱誤寫為 account，與後端 LoginRequest(username, password) 不符，導致登入無效並在 DevTools 顯示 422 報錯
-        body: JSON.stringify({ account: username, password }),
+        body: JSON.stringify({ username, password }),
       });
       if (!res.ok) {
         const errData = await res.json();
