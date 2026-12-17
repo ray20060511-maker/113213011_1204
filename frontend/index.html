@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aero 新品展示平台</title>
+  <link rel="stylesheet" href="/css/aero-showcase.css" />
+</head>
+<body class="aero-showcase">
+  <header class="aero-header">
+    <div class="aero-header-inner">
+      <a href="/index.html" class="brand-lockup">
+        <span class="brand-mark">AERO</span>
+        <span class="brand-sub">Hardware Catalog</span>
+      </a>
+
+      <nav class="aero-nav" aria-label="主導覽">
+        <a href="/index.html" class="active">產品展示</a>
+        <a href="/inquiry.html">客戶詢價</a>
+        <a href="/admin.html">後台管理</a>
+      </nav>
+
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+  </header>
+
+  <section class="editorial-hero">
+    <div class="editorial-hero-inner">
+      <div>
+        <div class="hero-kicker">AERO SERIES // PRECISION WORKSTATION</div>
+        <h1 class="hero-title">Aero 新品展示與規格目錄</h1>
+        <p class="hero-desc">
+          專為行動工作站與高效率會議室打造的硬體系列。依分類與關鍵字即時檢索規格，將項目加入右側暫存清單或直接進入企業詢價。
+        </p>
+      </div>
+
+      <div class="hero-metrics" aria-label="目錄統計">
+        <div class="metric-cell">
+          <div class="metric-label">Active SKUs</div>
+          <div class="metric-value" id="hero-total-count">--</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Divisions</div>
+          <div class="metric-value">05</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="showcase-shell">
+    <section aria-label="Aero 新品規格與篩選">
+      <div class="filter-toolbar">
+        <div class="category-pills" id="category-pills" role="tablist" aria-label="快速分類切換">
+          <button type="button" class="cat-pill is-active" data-category="全部">全部</button>
+          <button type="button" class="cat-pill" data-category="輸入裝置">輸入裝置</button>
+          <button type="button" class="cat-pill" data-category="簡報配件">簡報配件</button>
+          <button type="button" class="cat-pill" data-category="儲存裝置">儲存裝置</button>
+          <button type="button" class="cat-pill" data-category="音訊裝置">音訊裝置</button>
+          <button type="button" class="cat-pill" data-category="電腦主機">電腦主機</button>
+        </div>
+
+        <div class="filter-controls">
+          <label class="control-field">
+            <span>分類：</span>
+            <select id="category-select">
+              <option value="全部">全部</option>
+              <option value="輸入裝置">輸入裝置</option>
+              <option value="簡報配件">簡報配件</option>
+              <option value="儲存裝置">儲存裝置</option>
+              <option value="音訊裝置">音訊裝置</option>
+              <option value="電腦主機">電腦主機</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>關鍵字：</span>
+            <input type="text" id="keyword-input" placeholder="輸入產品名稱或規格..." />
+          </label>
+
+          <button type="button" id="btn-search" class="btn-filter">篩選</button>
+          <span class="result-status" id="result-count"></span>
+        </div>
+      </div>
+
+      <div id="product-grid" class="aero-grid">
+        <div class="grid-state-msg">載入中...</div>
+      </div>
+    </section>
+
+    <aside class="draft-sidebar" aria-label="詢價暫存清單">
+      <div class="draft-header">
+        <h2>詢價暫存清單</h2>
+        <span class="draft-count" id="draft-count">0</span>
+      </div>
+
+      <div class="draft-body">
+        <ul id="draft-list" class="draft-list">
+          <li class="muted">尚未加入任何產品</li>
+        </ul>
+
+        <div class="draft-summary">
+          <span>暫存參考小計</span>
+          <span class="draft-total-val" id="draft-total">NT$ 0</span>
+        </div>
+
+        <div class="draft-cta-row">
+          <button type="button" id="btn-clear-draft" class="btn-clear-draft">清空</button>
+          <a href="/inquiry.html" class="btn-go-inquiry">前往詢價單</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>
